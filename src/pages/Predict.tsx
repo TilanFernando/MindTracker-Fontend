@@ -327,48 +327,48 @@ const Predict: React.FC = () => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                <div className="lg:col-span-4 space-y-6">
-                    <label className="block text-sm font-black text-slate-400 uppercase tracking-[0.2em]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10">
+                <div className="lg:col-span-4 space-y-4 sm:space-y-6">
+                    <label className="block text-xs sm:text-sm font-black text-slate-400 uppercase tracking-[0.15em] sm:tracking-[0.2em]">
                         Section A: MRI Image
                     </label>
-                    <div className={`relative border-2 border-dashed rounded-[32px] p-6 transition-all h-[400px] flex flex-col items-center justify-center ${mriPreview ? 'border-primary-500 bg-primary-50/10' : 'border-slate-200 hover:border-primary-400 bg-white shadow-sm'}`}>
+                    <div className={`relative border-2 border-dashed rounded-2xl sm:rounded-[32px] p-4 sm:p-6 transition-all h-[280px] sm:h-[350px] lg:h-[400px] flex flex-col items-center justify-center ${mriPreview ? 'border-primary-500 bg-primary-50/10' : 'border-slate-200 hover:border-primary-400 bg-white shadow-sm'}`}>
                         {mriPreview ? (
                             <div className="relative w-full h-full flex flex-col items-center">
-                                <img src={mriPreview} alt="MRI Preview" className="w-full h-full object-cover rounded-[24px] shadow-lg border border-slate-200" />
-                                <button onClick={() => { setMriFile(null); setMriPreview(null); setMriError(null); }} className="absolute -top-3 -right-3 p-3 bg-red-500 text-white rounded-full shadow-2xl hover:bg-red-600 transition-all hover:scale-110">
-                                    <X className="w-5 h-5" />
+                                <img src={mriPreview} alt="MRI Preview" className="w-full h-full object-cover rounded-xl sm:rounded-[24px] shadow-lg border border-slate-200" />
+                                <button onClick={() => { setMriFile(null); setMriPreview(null); setMriError(null); }} className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 p-2 sm:p-3 bg-red-500 text-white rounded-full shadow-2xl hover:bg-red-600 transition-all hover:scale-110">
+                                    <X className="w-4 h-4 sm:w-5 sm:h-5" />
                                 </button>
-                                <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white font-bold text-xs bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full">
-                                    <CheckCircle2 className="w-4 h-4 text-primary-400" />
+                                <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 flex items-center gap-1.5 sm:gap-2 text-white font-bold text-[10px] sm:text-xs bg-black/50 backdrop-blur-md px-2 sm:px-3 py-1 sm:py-1.5 rounded-full">
+                                    <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-primary-400" />
                                     MRI Ready
                                 </div>
                             </div>
                         ) : (
                             <div onClick={() => mriInputRef.current?.click()} className="flex flex-col items-center justify-center cursor-pointer group w-full h-full">
-                                <div className="bg-slate-50 p-6 rounded-[24px] mb-5 group-hover:bg-primary-50 transition-colors">
-                                    <Upload className="w-10 h-10 text-slate-300 group-hover:text-primary-500 transition-colors" />
+                                <div className="bg-slate-50 p-4 sm:p-6 rounded-xl sm:rounded-[24px] mb-3 sm:mb-5 group-hover:bg-primary-50 transition-colors">
+                                    <Upload className="w-8 h-8 sm:w-10 sm:h-10 text-slate-300 group-hover:text-primary-500 transition-colors" />
                                 </div>
-                                <p className="text-slate-900 font-bold text-lg mb-1 text-center">Click to upload MRI</p>
-                                <p className="text-slate-400 text-xs font-bold text-center">JPG, PNG (REQUIRED)</p>
+                                <p className="text-slate-900 font-bold text-base sm:text-lg mb-1 text-center">Click to upload MRI</p>
+                                <p className="text-slate-400 text-[10px] sm:text-xs font-bold text-center">JPG, PNG (REQUIRED)</p>
                                 <input type="file" ref={mriInputRef} onChange={handleMriChange} className="hidden" accept=".jpg,.jpeg,.png" />
                             </div>
                         )}
                     </div>
                     {mriError && (
-                        <div className="flex items-center gap-3 px-5 py-4 bg-red-50 border border-red-100 rounded-[24px] text-red-600 animate-in fade-in slide-in-from-top-4">
-                            <AlertCircle className="w-5 h-5 shrink-0" />
-                            <p className="text-xs font-bold leading-relaxed">{mriError}</p>
+                        <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-3 sm:py-4 bg-red-50 border border-red-100 rounded-xl sm:rounded-[24px] text-red-600 animate-in fade-in slide-in-from-top-4">
+                            <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                            <p className="text-[11px] sm:text-xs font-bold leading-relaxed">{mriError}</p>
                         </div>
                     )}
                 </div>
 
-                <div className="lg:col-span-8 space-y-6">
-                    <label className={`block text-sm font-black uppercase tracking-[0.2em] ${mriFile ? 'text-slate-400' : 'text-slate-200'}`}>
+                <div className="lg:col-span-8 space-y-4 sm:space-y-6">
+                    <label className={`block text-xs sm:text-sm font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] ${mriFile ? 'text-slate-400' : 'text-slate-200'}`}>
                         Section B: Lifestyle & Clinical Data
                     </label>
-                    <div className={`bg-white border rounded-[32px] p-8 transition-all ${mriFile ? 'opacity-100 shadow-xl border-slate-100' : 'opacity-40 cursor-not-allowed border-slate-50 bg-slate-50'}`}>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className={`bg-white border rounded-2xl sm:rounded-[32px] p-4 sm:p-6 lg:p-8 transition-all ${mriFile ? 'opacity-100 shadow-xl border-slate-100' : 'opacity-40 cursor-not-allowed border-slate-50 bg-slate-50'}`}>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Age</label>
                                 <input type="number" name="age" value={lifestyle.age} onChange={handleLifestyleChange} disabled={!mriFile} placeholder="e.g. 70" className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3 font-bold text-slate-700 outline-none focus:bg-white focus:border-primary-500 transition-all" />
@@ -454,27 +454,27 @@ const Predict: React.FC = () => {
                 </div>
             </div>
 
-            <div className="mt-20 text-center relative z-10">
-                <button onClick={runPrediction} disabled={!mriFile || !isFormValid || isPredicting} className="group relative inline-flex items-center justify-center gap-4 px-12 py-4 bg-slate-900 text-white text-lg font-black rounded-full shadow-3xl disabled:opacity-30 disabled:cursor-not-allowed transition-all hover:scale-105 active:scale-95">
+            <div className="mt-10 sm:mt-16 lg:mt-20 text-center relative z-10">
+                <button onClick={runPrediction} disabled={!mriFile || !isFormValid || isPredicting} className="group relative inline-flex items-center justify-center gap-3 sm:gap-4 px-8 sm:px-10 lg:px-12 py-3 sm:py-4 bg-slate-900 text-white text-base sm:text-lg font-black rounded-full shadow-3xl disabled:opacity-30 disabled:cursor-not-allowed transition-all hover:scale-105 active:scale-95">
                     {isPredicting ? <Loader2 className="w-5 h-5 animate-spin" /> : <>PREDICT <RotateCcw className="w-5 h-5" /></>}
                 </button>
             </div>
 
             {predictionResult && (
-                <div ref={resultRef} className="mt-20 relative animate-in fade-in slide-in-from-bottom-20 duration-1000">
-                    <div className="bg-white rounded-[40px] border border-slate-100 shadow-2xl overflow-hidden max-w-6xl mx-auto">
-                        <div className="bg-[#0089D1] p-10 text-white flex flex-col md:flex-row items-center justify-between gap-8">
+                <div ref={resultRef} className="mt-10 sm:mt-16 lg:mt-20 relative animate-in fade-in slide-in-from-bottom-20 duration-1000">
+                    <div className="bg-white rounded-2xl sm:rounded-3xl lg:rounded-[40px] border border-slate-100 shadow-2xl overflow-hidden max-w-6xl mx-auto">
+                        <div className="bg-[#0089D1] p-6 sm:p-8 lg:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
                             <div className="text-center md:text-left space-y-2">
-                                <div className="inline-block px-4 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-2">Analysis Complete</div>
-                                <h3 className="text-5xl font-black tracking-tight">{predictionResult.class}</h3>
+                                <div className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 bg-white/20 backdrop-blur-md rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-2">Analysis Complete</div>
+                                <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">{predictionResult.class}</h3>
                             </div>
-                            <div className="bg-white/10 backdrop-blur-3xl rounded-[32px] p-8 border border-white/20 text-center min-w-[240px]">
-                                <p className="text-white/60 text-[10px] font-black uppercase mb-1 tracking-[0.4em]">Confidence Score</p>
-                                <p className="text-6xl font-black tabular-nums">{predictionResult.confidence}%</p>
+                            <div className="bg-white/10 backdrop-blur-3xl rounded-2xl sm:rounded-[32px] p-6 sm:p-8 border border-white/20 text-center min-w-[180px] sm:min-w-[240px]">
+                                <p className="text-white/60 text-[9px] sm:text-[10px] font-black uppercase mb-1 tracking-[0.3em] sm:tracking-[0.4em]">Confidence Score</p>
+                                <p className="text-4xl sm:text-5xl lg:text-6xl font-black tabular-nums">{predictionResult.confidence}%</p>
                             </div>
                         </div>
 
-                        <div className="p-10 space-y-12">
+                        <div className="p-5 sm:p-8 lg:p-10 space-y-8 sm:space-y-10 lg:space-y-12">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                                 <div className="space-y-6">
                                     <div className="flex items-center gap-4 text-slate-900 border-b border-slate-50 pb-4">
@@ -619,25 +619,25 @@ const Predict: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-8 border-t border-slate-100">
-                                <div className="flex items-center gap-4">
-                                    <div className="px-6 py-3 bg-slate-900 text-white rounded-2xl flex items-center gap-4">
-                                        <Clock className="w-5 h-5 text-primary-400" />
-                                        <div className="h-4 w-px bg-white/20" />
-                                        <span className="text-[11px] font-black uppercase tracking-[0.2em]">{predictionResult.timestamp}</span>
+                            <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 lg:gap-8 pt-6 sm:pt-8 border-t border-slate-100">
+                                <div className="flex items-center gap-2 sm:gap-4 w-full md:w-auto justify-center md:justify-start">
+                                    <div className="px-3 sm:px-4 lg:px-6 py-2 sm:py-3 bg-slate-900 text-white rounded-xl sm:rounded-2xl flex items-center gap-2 sm:gap-4">
+                                        <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-primary-400" />
+                                        <div className="h-3 sm:h-4 w-px bg-white/20" />
+                                        <span className="text-[9px] sm:text-[10px] lg:text-[11px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em]">{predictionResult.timestamp}</span>
                                     </div>
                                 </div>
-                                <div className="flex gap-4 w-full md:w-auto relative">
-                                    <button onClick={downloadReport} disabled={isDownloading} className={`flex-1 md:flex-none flex items-center justify-center gap-3 ${downloadSuccess ? 'bg-green-600' : 'bg-primary-600'} text-white px-10 py-5 rounded-[24px] font-black hover:bg-primary-700 shadow-2xl shadow-primary-200 text-sm transition-all hover:-translate-y-1 active:scale-95 disabled:opacity-50`}>
-                                        {isDownloading ? <Loader2 className="w-5 h-5 animate-spin" /> : (downloadSuccess ? <CheckCircle2 className="w-5 h-5" /> : <Download className="w-5 h-5" />)}
+                                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full md:w-auto relative">
+                                    <button onClick={downloadReport} disabled={isDownloading} className={`flex-1 md:flex-none flex items-center justify-center gap-2 sm:gap-3 ${downloadSuccess ? 'bg-green-600' : 'bg-primary-600'} text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl lg:rounded-[24px] font-black hover:bg-primary-700 shadow-2xl shadow-primary-200 text-xs sm:text-sm transition-all hover:-translate-y-1 active:scale-95 disabled:opacity-50`}>
+                                        {isDownloading ? <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" /> : (downloadSuccess ? <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" /> : <Download className="w-4 h-4 sm:w-5 sm:h-5" />)}
                                         {isDownloading ? 'GENERATING...' : (downloadSuccess ? 'REPORT SAVED!' : 'DOWNLOAD REPORT')}
                                     </button>
                                     {downloadSuccess && (
-                                        <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-green-100 text-green-700 px-4 py-2 rounded-xl text-xs font-bold border border-green-200 animate-in fade-in slide-in-from-bottom-2 whitespace-nowrap">
+                                        <div className="absolute -top-10 sm:-top-12 left-1/2 -translate-x-1/2 bg-green-100 text-green-700 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold border border-green-200 animate-in fade-in slide-in-from-bottom-2 whitespace-nowrap">
                                             PDF Downloaded Successfully
                                         </div>
                                     )}
-                                    <button onClick={clearAll} className="flex-1 md:flex-none px-10 py-5 text-slate-400 font-black uppercase tracking-widest text-[11px] hover:text-slate-900 border border-slate-200 rounded-[24px] transition-all hover:bg-slate-50">
+                                    <button onClick={clearAll} className="flex-1 md:flex-none px-6 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 text-slate-400 font-black uppercase tracking-widest text-[10px] sm:text-[11px] hover:text-slate-900 border border-slate-200 rounded-xl sm:rounded-2xl lg:rounded-[24px] transition-all hover:bg-slate-50">
                                         New Prediction
                                     </button>
                                 </div>
