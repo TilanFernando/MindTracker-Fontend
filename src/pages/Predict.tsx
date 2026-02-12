@@ -111,7 +111,7 @@ const Predict: React.FC = () => {
                 }
             });
 
-            const response = await fetch('http://localhost:5000/predict', {
+            const response = await fetch('https://tsfdo-mind-tracker-backend.hf.space/predict', {
                 method: 'POST',
                 body: formData,
             });
